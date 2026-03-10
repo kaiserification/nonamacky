@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoNaMacky — Agir maintenant / Act Now</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --red: #c0392b;
+    --red-dark: #96281b;
+    --gold: #d4a843;
+    --grey: #2a2a2a;
+    --grey-light: #3d3d3d;
+    --text-muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BACKGROUND TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(ellipse at 20% 20%, rgba(192,57,43,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(212,168,67,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid rgba(245,240,232,0.12);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .logo span { color: var(--red); }
+
+  .logo-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .site-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    border: 1px solid rgba(212,168,67,0.3);
+    padding: 0.4rem 0.9rem;
+    transition: all 0.2s;
+  }
+  .site-link:hover {
+    background: rgba(212,168,67,0.1);
+    border-color: var(--gold);
+  }
+
+  /* MAIN */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  .headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .headline em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .subline {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    border-left: 2px solid var(--red);
+    padding-left: 1.2rem;
+  }
+
+  /* STEP INDICATOR */
+  .steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(245,240,232,0.1);
+  }
+  .step {
+    flex: 1;
+    padding: 0.8rem 1.2rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    border-right: 1px solid rgba(245,240,232,0.1);
+    transition: all 0.3s;
+  }
+  .step:last-child { border-right: none; }
+  .step.active { color: var(--white); background: rgba(192,57,43,0.15); }
+  .step.done { color: var(--gold); }
+  .step-num {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    color: inherit;
+  }
+
+  /* FORM CARD */
+  .card {
+    background: rgba(245,240,232,0.03);
+    border: 1px solid rgba(245,240,232,0.1);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  /* LANG TOGGLE */
+  .lang-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid rgba(245,240,232,0.15);
+    margin-bottom: 2rem;
+  }
+  .lang-btn {
+    background: transparent;
+    border: none;
+    padding: 1.2rem;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.25s;
+    border-right: 1px solid rgba(245,240,232,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .lang-btn:last-child { border-right: none; }
+  .lang-btn:hover { color: var(--white); background: rgba(245,240,232,0.05); }
+  .lang-btn.selected {
+    background: var(--red);
+    color: var(--white);
+  }
+  .lang-flag { font-size: 1.3rem; }
+
+  /* NAME INPUT */
+  .input-group {
+    margin-bottom: 1.5rem;
+  }
+  label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+  input[type="text"] {
+    width: 100%;
+    background: rgba(245,240,232,0.05);
+    border: 1px solid rgba(245,240,232,0.15);
+    color: var(--white);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 1rem;
+    padding: 0.9rem 1.1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus {
+    border-color: var(--gold);
+    background: rgba(212,168,67,0.04);
+  }
+  input[type="text"]::placeholder { color: var(--grey-light); }
+
+  /* PREVIEW */
+  .preview-wrap {
+    margin-bottom: 2rem;
+  }
+  .preview-header {
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.1);
+    border-bottom: none;
+    padding: 1rem 1.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem;
+    font-size: 0.82rem;
+  }
+  .preview-header dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding-top: 0.15rem;
+  }
+  .preview-header dd { color: var(--white); }
+  .preview-header .to-addr { color: var(--gold); font-family: 'IBM Plex Mono', monospace; }
+
+  .preview-body {
+    border: 1px solid rgba(245,240,232,0.1);
+    background: rgba(245,240,232,0.02);
+    padding: 1.8rem;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.82);
+    white-space: pre-wrap;
+    max-height: 380px;
+    overflow-y: auto;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .preview-body::-webkit-scrollbar { width: 4px; }
+  .preview-body::-webkit-scrollbar-track { background: transparent; }
+  .preview-body::-webkit-scrollbar-thumb { background: var(--grey-light); }
+
+  .highlight-name { color: var(--gold); font-weight: 500; }
+
+  /* SEND BUTTON */
+  .send-btn {
+    width: 100%;
+    background: var(--red);
+    border: none;
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: 700;
+    padding: 1.3rem 2rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    letter-spacing: 0.01em;
+  }
+  .send-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .send-btn:active { transform: translateY(0); }
+  .send-btn svg { flex-shrink: 0; }
+
+  .send-note {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    line-height: 1.6;
+  }
+  .send-note a { color: var(--gold); text-decoration: none; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(245,240,232,0.08);
+    margin: 2rem 0;
+  }
+
+  /* VALIDATION */
+  .field-error {
+    color: var(--red);
+    font-size: 0.72rem;
+    font-family: 'IBM Plex Mono', monospace;
+    margin-top: 0.4rem;
+    display: none;
+  }
+  .field-error.show { display: block; }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeIn 0.35s ease forwards; }
+
+  @media (max-width: 600px) {
+    header { padding: 1.5rem; }
+    main { padding: 2rem 1.2rem 4rem; }
+    .card { padding: 1.5rem; }
+    .steps { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo"><span>No</span>NaMacky</div>
+    <div class="logo-sub">Campagne citoyenne · Citizen campaign</div>
+  </div>
+  <a href="https://nonamacky.org" target="_blank" class="site-link">nonamacky.org →</a>
+</header>
+
+<main>
+  <h1 class="headline">Écrivez à votre<br><em>Ambassadeur</em></h1>
+  <p class="subline">
+    Interpellez les représentants diplomatiques avant la nomination du prochain Secrétaire Général de l'ONU. Chaque voix compte.
+  </p>
+
+  <div class="steps">
+    <div class="step active" id="step1">
+      <span class="step-num">01</span>Langue / Language
+    </div>
+    <div class="step" id="step2">
+      <span class="step-num">02</span>Votre nom
+    </div>
+    <div class="step" id="step3">
+      <span class="step-num">03</span>Aperçu & Envoi
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">— Étape 1 · Choisissez une langue</div>
+    <div class="lang-toggle">
+      <button class="lang-btn selected" id="btn-fr" onclick="selectLang('fr')">
+        <span class="lang-flag">🇫🇷</span> Français
+      </button>
+      <button class="lang-btn" id="btn-en" onclick="selectLang('en')">
+        <span class="lang-flag">🇬🇧</span> English
+      </button>
+    </div>
+
+    <div class="section-label" id="label-name">— Étape 2 · Votre identité</div>
+    <div class="input-group">
+      <label id="name-label" for="user-name">Votre nom complet</label>
+      <input type="text" id="user-name" placeholder="Ex : Aminata Diallo" oninput="updatePreview()" />
+      <div class="field-error" id="name-error">Veuillez entrer votre nom.</div>
+    </div>
+  </div>
+
+  <div class="preview-wrap fade-in" id="preview-wrap">
+    <div class="section-label">— Aperçu de l'email</div>
+    <dl class="preview-header">
+      <dt>À ·</dt>
+      <dd><span class="to-addr" id="prev-to">france@un.int</span></dd>
+      <dt>Objet ·</dt>
+      <dd id="prev-subject">…</dd>
+    </dl>
+    <div class="preview-body" id="prev-body">…</div>
+  </div>
+
+  <button class="send-btn" onclick="sendEmail()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    <span id="send-label">Envoyer cet email</span>
+  </button>
+
+  <p class="send-note">
+    Votre client email s'ouvrira avec le message pré-rempli.<br>
+    Pour en savoir plus : <a href="https://nonamacky.org" target="_blank">nonamacky.org</a>
+  </p>
+</main>
+
+<script>
+const DATA = {
+  fr: {
+    to: 'france@un.int',
+    subject: 'Candidature de Macky Sall au poste de Secrétaire Général de l\'ONU — Préoccupations urgentes',
+    sendLabel: 'Envoyer cet email',
+    namePlaceholder: 'Ex : Aminata Diallo',
+    nameLabel: 'Votre nom complet',
+    sectionLabel: '— Étape 2 · Votre identité',
+    sendNote: 'Votre client email s\'ouvrira avec le message pré-rempli.',
+    body: (name) => `Excellence,
+
+Je vous écris pour attirer urgemment votre attention sur de sérieuses préoccupations concernant la candidature de Macky Sall, ancien Président du Sénégal (2012-2024), au poste de Secrétaire Général des Nations Unies.
+
+Durant son mandat, les organisations internationales de défense des droits humains ont documenté :
+
+• Au moins 65 morts lors de la répression de manifestations pacifiques (2021-2024)
+• Plus de 1 000 personnes blessées par les forces de sécurité
+• Plus de 2 000 détentions arbitraires documentées par Amnesty International
+• 7 milliards de dollars de dette cachée découverts par l'audit du FMI après son départ
+• Le classement du Sénégal en matière de liberté de la presse passant de la 49ème à la 104ème place mondiale
+• De multiples coupures d'internet malgré sa promesse de 2016 de ne jamais couper l'accès internet
+• Une tentative inconstitutionnelle de reporter les élections en février 2024, annulée par le Conseil Constitutionnel
+• La dissolution du principal parti d'opposition (PASTEF) et l'exclusion de candidats de l'opposition
+
+Ces constats sont documentés par Human Rights Watch, Amnesty International, le Comité pour la Protection des Journalistes, Reuters et le FMI. La documentation complète avec les liens sources est disponible sur nonamacky.org.
+
+Le Secrétaire Général de l'ONU doit incarner les principes de la Charte des Nations Unies : respect des droits humains, état de droit et bonne gouvernance. Je vous demande respectueusement de :
+
+1. Examiner les preuves documentées avant les procédures de nomination
+2. Soulever ces préoccupations auprès de vos collègues délégués
+3. Assurer un processus de vérification approfondi qui prenne en compte ce bilan
+
+La crédibilité des Nations Unies dépend du maintien des plus hauts standards pour tous les candidats.
+
+Je vous remercie de votre attention à ce dossier urgent.
+
+Respectueusement,
+${name}
+Sénégal`,
+  },
+  en: {
+    to: 'usun@state.gov',
+    subject: 'Macky Sall\'s Candidacy for UN Secretary-General — Urgent Concerns',
+    sendLabel: 'Send this email',
+    namePlaceholder: 'e.g. Aminata Diallo',
+    nameLabel: 'Your full name',
+    sectionLabel: '— Step 2 · Your identity',
+    sendNote: 'Your email client will open with the pre-filled message.',
+    body: (name) => `Dear Ambassador,
+
+I am writing to urgently draw your attention to serious concerns regarding the candidacy of Macky Sall, former President of Senegal (2012-2024), for the position of United Nations Secretary-General.
+
+During his tenure, international human rights organizations have documented:
+
+• At least 65 deaths during the repression of peaceful protests (2021-2024)
+• Over 1,000 people injured by security forces
+• More than 2,000 arbitrary detentions documented by Amnesty International
+• $7 billion in hidden debt discovered by IMF audit after his departure
+• Senegal's press freedom ranking plummeting from 49th to 104th worldwide
+• Multiple internet shutdowns despite his 2016 pledge to never cut internet access
+• An unconstitutional attempt to postpone elections in February 2024, overturned by the Constitutional Council
+• Dissolution of the main opposition party (PASTEF) and barring of opposition candidates
+
+These findings are documented by Human Rights Watch, Amnesty International, the Committee to Protect Journalists, Reuters, and the IMF. Full documentation with source links is available at nonamacky.org.
+
+The UN Secretary-General must embody the principles of the UN Charter: respect for human rights, rule of law, and good governance. I respectfully urge you to:
+
+1. Review the documented evidence before the nomination proceedings
+2. Raise these concerns with fellow delegates
+3. Ensure a thorough vetting process that considers this record
+
+The credibility of the United Nations depends on holding all candidates to the highest standards.
+
+Thank you for your attention to this urgent matter.
+
+Respectfully,
+${name}
+Senegal`,
+  }
+};
+
+let currentLang = 'fr';
+
+function selectLang(lang) {
+  currentLang = lang;
+  const d = DATA[lang];
+
+  document.getElementById('btn-fr').classList.toggle('selected', lang === 'fr');
+  document.getElementById('btn-en').classList.toggle('selected', lang === 'en');
+
+  document.getElementById('name-label').textContent = d.nameLabel;
+  document.getElementById('label-name').textContent = d.sectionLabel;
+  document.getElementById('user-name').placeholder = d.namePlaceholder;
+  document.getElementById('send-label').textContent = d.sendLabel;
+
+  // Update step labels
+  if (lang === 'en') {
+    document.getElementById('step1').querySelector('.step-num').nextSibling.textContent = 'Language';
+    document.getElementById('step2').querySelector('.step-num').nextSibling.textContent = 'Your name';
+    document.getElementById('step3').querySelector('.step-num').nextSibling.textContent = 'Preview & Send';
+    document.querySelector('.send-note').innerHTML = 'Your email client will open with the pre-filled message.<br>Learn more: <a href="https://nonamacky.org" target="_blank">nonamacky.org</a>';
+  } else {
+    document.getElementById('step1').querySelector('.step-num').nextSibling.textContent = 'Langue / Language';
+    document.getElementById('step2').querySelector('.step-num').nextSibling.textContent = 'Votre nom';
+    document.getElementById('step3').querySelector('.step-num').nextSibling.textContent = 'Aperçu & Envoi';
+    document.querySelector('.send-note').innerHTML = 'Votre client email s\'ouvrira avec le message pré-rempli.<br>Pour en savoir plus : <a href="https://nonamacky.org" target="_blank">nonamacky.org</a>';
+  }
+
+  updatePreview();
+  updateSteps();
+}
+
+function updatePreview() {
+  const d = DATA[currentLang];
+  const rawName = document.getElementById('user-name').value.trim();
+  const name = rawName || (currentLang === 'fr' ? '[Votre Nom]' : '[Your Name]');
+
+  document.getElementById('prev-to').textContent = d.to;
+  document.getElementById('prev-subject').textContent = d.subject;
+
+  const bodyText = d.body(name);
+  const bodyEl = document.getElementById('prev-body');
+
+  // Highlight the name in the body
+  if (rawName) {
+    const escaped = rawName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const highlighted = bodyText.replace(new RegExp(escaped, 'g'), `<span class="highlight-name">${rawName}</span>`);
+    bodyEl.innerHTML = highlighted;
+  } else {
+    bodyEl.textContent = bodyText;
+  }
+
+  updateSteps();
+}
+
+function updateSteps() {
+  const hasName = document.getElementById('user-name').value.trim().length > 0;
+  document.getElementById('step1').className = 'step done';
+  document.getElementById('step2').className = hasName ? 'step done' : 'step active';
+  document.getElementById('step3').className = hasName ? 'step active' : 'step';
+}
+
+function sendEmail() {
+  const name = document.getElementById('user-name').value.trim();
+  const errEl = document.getElementById('name-error');
+
+  if (!name) {
+    errEl.textContent = currentLang === 'fr' ? 'Veuillez entrer votre nom.' : 'Please enter your name.';
+    errEl.classList.add('show');
+    document.getElementById('user-name').focus();
+    return;
+  }
+  errEl.classList.remove('show');
+
+  const d = DATA[currentLang];
+  const body = d.body(name);
+
+  const mailtoLink = `mailto:${d.to}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoLink;
+}
+
+// Init
+updatePreview();
+</script>
+</body>
+</html>
